@@ -44,7 +44,7 @@ public class AccueilController implements Initializable {
 
     @FXML
     private void handleCommandes() {
-        ouvrirModule("/Commandes.fxml", "Gestion des Commandes");
+        ouvrirModule("/Commande.fxml", "Gestion des Commandes");
     }
 
     @FXML

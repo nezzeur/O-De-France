@@ -18,6 +18,9 @@ class EauTest {
     private Eau eau2;
     private Eau eau3;
 
+    /**
+     * Sets up.
+     */
     @BeforeEach
     void setUp() {
         // Création d'instances de test avec des données variées
@@ -27,6 +30,9 @@ class EauTest {
         eau3 = new Eau("Evian", "eau plate", 1.50); // Même données que eau1 mais instance différente
     }
 
+    /**
+     * Test identifiant unique.
+     */
     @Test
     @DisplayName("Chaque instance d'Eau doit avoir un identifiant unique")
     void testIdentifiantUnique() {
@@ -43,6 +49,9 @@ class EauTest {
         assertThat(eau1).isNotEqualTo(eau3);
     }
 
+    /**
+     * Test egalite.
+     */
     @Test
     @DisplayName("Test d'égalité basé sur l'ID uniquement")
     void testEgalite() {
@@ -61,6 +70,9 @@ class EauTest {
         assertThat(eau1).isNotEqualTo("une chaîne");
     }
 
+    /**
+     * Test getters setters.
+     */
     @Test
     @DisplayName("Test des getters et setters")
     void testGettersSetters() {
@@ -84,6 +96,11 @@ class EauTest {
         assertThat(eau1.getPrix()).isEqualTo(2.50);
     }
 
+    /**
+     * Test prix valides.
+     *
+     * @param prix the prix
+     */
     @ParameterizedTest
     @ValueSource(doubles = {0.0, 0.50, 1.99, 5.00, 10.99})
     @DisplayName("Test de prix valides")
@@ -97,6 +114,9 @@ class EauTest {
         assertThat(eau.getPrix()).isEqualTo(prix);
     }
 
+    /**
+     * Test to string.
+     */
     @Test
     @DisplayName("Test de la méthode toString")
     void testToString() {
@@ -114,6 +134,9 @@ class EauTest {
                 .contains("prix=1.5");
     }
 
+    /**
+     * Test construction avec null.
+     */
     @Test
     @DisplayName("Test de construction avec paramètres null")
     void testConstructionAvecNull() {

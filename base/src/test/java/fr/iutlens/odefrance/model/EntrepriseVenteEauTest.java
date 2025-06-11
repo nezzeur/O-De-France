@@ -3,8 +3,14 @@ package fr.iutlens.odefrance.model;
 import org.junit.jupiter.api.Test;
 import static org.assertj.core.api.Assertions.assertThat;
 
+/**
+ * The type Entreprise vente eau test.
+ */
 public class EntrepriseVenteEauTest {
 
+    /**
+     * Test ajouter client et stock.
+     */
     @Test
     void testAjouterClientEtStock() {
         EntrepriseVenteEau entreprise = new EntrepriseVenteEau();

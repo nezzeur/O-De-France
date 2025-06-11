@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+
+<VBox xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="fr.iutlens.odefrance.controller.CommandeController" spacing="10">
+
+    <HBox alignment="CENTER_LEFT" spacing="20.0">
+        <Button fx:id="retourBtn" text="← Retour" onAction="#handleRetour" styleClass="nav-button" />
+        <Label text="Gestion des Clients" styleClass="title-label" />
+    </HBox>
+
+    <Label text="Liste des commandes" style="-fx-font-weight: bold; -fx-font-size: 16px;"/>
+
+    <HBox spacing="10">
+        <Button fx:id="nouveauBtn" text="Nouvelle commande" onAction="#handleNouveau"/>
+        <Button fx:id="modifierBtn" text="Modifier" onAction="#handleModifier" disable="true"/>
+        <Button fx:id="supprimerBtn" text="Supprimer" onAction="#handleSupprimer" disable="true"/>
+    </HBox>
+
+    <SplitPane dividerPositions="0.3">
+        <ListView fx:id="commandesListView"/>
+        <VBox spacing="5">
+            <Label text="Détails de la commande" style="-fx-font-weight: bold;"/>
+            <Label fx:id="detailClientLabel"/>
+            <Label fx:id="detailDateLabel"/>
+
+            <TableView fx:id="detailLignesTableView" prefHeight="200">
+                <columns>
+                    <TableColumn text="Eau" prefWidth="150">
+                        <cellValueFactory><PropertyValueFactory property="eau.nom"/></cellValueFactory>
+                    </TableColumn>
+                    <TableColumn text="Quantité" prefWidth="80">
+                        <cellValueFactory><PropertyValueFactory property="quantite"/></cellValueFactory>
+                    </TableColumn>
+                    <TableColumn text="Prix unitaire" prefWidth="100">
+                        <cellValueFactory><PropertyValueFactory property="prixUnitaire"/></cellValueFactory>
+                    </TableColumn>
+                    <TableColumn text="Total" prefWidth="100">
+                        <cellValueFactory><PropertyValueFactory property="montantTotal"/></cellValueFactory>
+                    </TableColumn>
+                </columns>
+            </TableView>
+
+            <Label fx:id="detailTotalLabel"/>
+            <Label fx:id="detailRemiseLabel"/>
+            <Label fx:id="detailMontantLabel" style="-fx-font-weight: bold;"/>
+            <Label fx:id="detailGratuitesLabel"/>
+        </VBox>
+    </SplitPane>
+</VBox>

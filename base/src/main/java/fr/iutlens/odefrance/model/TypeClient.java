@@ -1,8 +1,22 @@
 package fr.iutlens.odefrance.model;
 
+/**
+ * The enum Type client.
+ */
 public enum TypeClient {
 
-    PARTICULIER("Particulier"), ENTREPRISE("Entreprise"), ETABLISSEMENT_PUBLIC("Établissement public");
+    /**
+     * Particulier type client.
+     */
+    PARTICULIER("Particulier"),
+    /**
+     * Entreprise type client.
+     */
+    ENTREPRISE("Entreprise"),
+    /**
+     * The Etablissement public.
+     */
+    ETABLISSEMENT_PUBLIC("Établissement public");
     private final String val;
 
 

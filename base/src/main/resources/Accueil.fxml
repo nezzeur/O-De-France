@@ -51,11 +51,6 @@
                     <Label text="Créer et suivre les commandes" styleClass="menu-description" />
                 </VBox>
 
-                <VBox spacing="10.0" alignment="CENTER" GridPane.columnIndex="1" GridPane.rowIndex="1">
-                    <Button fx:id="rapportsBtn" text="Rapports" onAction="#handleRapports"
-                            prefWidth="180.0" prefHeight="60.0" styleClass="menu-button" />
-                    <Label text="Statistiques et rapports" styleClass="menu-description" />
-                </VBox>
             </GridPane>
         </VBox>
     </center>

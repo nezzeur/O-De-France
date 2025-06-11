@@ -4,8 +4,14 @@ import org.junit.jupiter.api.Test;
 
 import static org.mockito.Mockito.*;
 
+/**
+ * The type Paiement simple test.
+ */
 public class PaiementSimpleTest {
 
+    /**
+     * Test execute et remboursement.
+     */
     @Test
     void testExecuteEtRemboursement() {
         MethodePaiement mockMethode = mock(MethodePaiement.class);

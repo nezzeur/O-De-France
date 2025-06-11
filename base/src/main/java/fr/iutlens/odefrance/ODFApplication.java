@@ -3,13 +3,16 @@ package fr.iutlens.odefrance;
 import java.io.IOException;
 
 import fr.iutlens.odefrance.controller.AccueilController;
-import fr.iutlens.odefrance.controller.ODFController;
+import fr.iutlens.odefrance.controller.StockController;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 
+/**
+ * The type Odf application.
+ */
 public class ODFApplication extends Application {
 
     @Override
@@ -32,6 +35,11 @@ public class ODFApplication extends Application {
         stage.show();
     }
 
+    /**
+     * The entry point of application.
+     *
+     * @param args the input arguments
+     */
     public static void main(String[] args) {
         launch();
     }

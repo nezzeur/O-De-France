@@ -1,24 +1,47 @@
 package fr.iutlens.odefrance.model;
 
 import org.junit.jupiter.api.Test;
-import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.*;
 
+/**
+ * The type Client etablissement public test.
+ */
 public class ClientEtablissementPublicTest {
 
+    /**
+     * Test client etablissement.
+     */
     @Test
-    void testAjoutPointsFidelite() {
-        // 1300 € d’achat => 2 tranches de 500 €, donc 20 points
-        ClientEtablissementPublic client = new ClientEtablissementPublic();
-        client.ajoutPointsFidelite(1300);
+    void testClientEtablissement() {
+        Commune commune = new Commune("Lille", "59000", "Nord");
+        Adresse adresse = new Adresse(12, "avenue de l'Université", commune);
 
-        assertThat(client.getPointsFidelite())
-                .as("Un établissement public doit obtenir 20 points pour 1300€ d'achat")
-                .isEqualTo(20);
+        ClientEtablissementPublic client = new ClientEtablissementPublic();
+        client.setNom("Université de Lille");
+        client.setAdresse(adresse);
+        client.crediterSolde(5000);
+
+        assertThat(client.getNom()).isEqualTo("Université de Lille");
+        assertThat(client.getAdresse()).isEqualTo(adresse);
+        assertThat(client.getSolde()).isEqualTo(5000);
     }
 
+    /**
+     * Test to string inclut info.
+     */
     @Test
-    void testGetTypeClient() {
+    void testToStringInclutInfo() {
+        Commune commune = new Commune("Lille", "59000", "Nord");
+        Adresse adresse = new Adresse(12, "avenue de l'Université", commune);
+
         ClientEtablissementPublic client = new ClientEtablissementPublic();
-        assertThat(client.getTypeClient()).isEqualTo("ETABLISSEMENTPUBLIC");
+        client.setNom("Université de Lille");
+        client.setAdresse(adresse);
+        client.crediterSolde(5000);
+
+        assertThat(client.toString())
+                .contains("Université de Lille")
+                .contains("59000")
+                .contains("Lille");
     }
 }

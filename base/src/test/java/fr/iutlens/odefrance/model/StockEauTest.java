@@ -4,8 +4,14 @@ import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+/**
+ * The type Stock eau test.
+ */
 public class StockEauTest {
 
+    /**
+     * Test delta quantity.
+     */
     @Test
     void testDeltaQuantity() {
         Entrepot entrepot = new Entrepot(1, "Nord", null);
@@ -15,6 +21,9 @@ public class StockEauTest {
         assertThat(stock.getQuantite()).isEqualTo(15);
     }
 
+    /**
+     * Test equals.
+     */
     @Test
     void testEquals() {
         Entrepot entrepot = new Entrepot(1, "Nord", null);

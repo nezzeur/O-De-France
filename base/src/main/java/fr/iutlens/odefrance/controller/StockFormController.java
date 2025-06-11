@@ -75,6 +75,8 @@ public class StockFormController implements Initializable {
 
     /**
      * Configure le contrôleur parent
+     *
+     * @param parentController the parent controller
      */
     public void setParentController(StockController parentController) {
         this.parentController = parentController;
@@ -82,6 +84,8 @@ public class StockFormController implements Initializable {
 
     /**
      * Initialise le formulaire pour la modification d'un stock existant
+     *
+     * @param stock the stock
      */
     public void initialiserPourModification(StockEau stock) {
         this.stockEnModification = stock;

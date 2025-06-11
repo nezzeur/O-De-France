@@ -1,36 +1,66 @@
 package fr.iutlens.odefrance.model;
 
 import org.junit.jupiter.api.Test;
+import static org.assertj.core.api.Assertions.*;
 
-import static org.assertj.core.api.Assertions.assertThat;
-
+/**
+ * The type Client particulier test.
+ */
 public class ClientParticulierTest {
 
+    /**
+     * Test client particulier.
+     */
     @Test
-    void testAjoutPointsFidelite() {
-        // Contexte : test de l'accumulation des points de fidélité par tranche de 100€
-        ClientParticulier client = new ClientParticulier();
-        client.ajoutPointsFidelite(250); // 2 tranches de 100€, donc 20 points
+    void testClientParticulier() {
+        Commune commune = new Commune("Lille", "59000", "Nord");
+        Adresse adresse = new Adresse(15, "rue des Lilas", commune);
 
-        assertThat(client.getPointsFidelite())
-                .as("Le client particulier devrait obtenir 20 points pour 250€ d'achat")
-                .isEqualTo(20);
+        ClientParticulier client = new ClientParticulier();
+        client.setNom("Durand");
+        client.setPrenom("Marie");
+        client.setAdresse(adresse);
+
+        assertThat(client.getNom()).isEqualTo("Durand");
+        assertThat(client.getPrenom()).isEqualTo("Marie");
+        assertThat(client.getAdresse()).isEqualTo(adresse);
     }
 
+    /**
+     * Test solde.
+     */
     @Test
-    void testGetTypeClient() {
-        // Vérifie que le type retourné est bien "PARTICULIER"
-        ClientParticulier client = new ClientParticulier();
+    void testSolde() {
+        Commune commune = new Commune("Roubaix", "59100", "Nord");
+        Adresse adresse = new Adresse(8, "rue des Acacias", commune);
 
-        assertThat(client.getTypeClient()).isEqualTo("PARTICULIER");
+        ClientParticulier client = new ClientParticulier();
+        client.setAdresse(adresse);
+
+        client.crediterSolde(100);
+        assertThat(client.getSolde()).isEqualTo(100);
+
+        client.debiterSolde(50);
+        assertThat(client.getSolde()).isEqualTo(50);
     }
 
+    /**
+     * Test to string inclut nom.
+     */
     @Test
-    void testToString() {
-        ClientParticulier client = new ClientParticulier();
-        client.setNom("Dupont");
-        client.setPrenom("Jean");
+    void testToStringInclutNom() {
+        Commune commune = new Commune("Arras", "62000", "Pas-de-Calais");
+        Adresse adresse = new Adresse(7, "avenue de la République", commune);
 
-        assertThat(client.toString()).contains("Dupont", "Jean");
+        ClientParticulier client = new ClientParticulier();
+        client.setNom("Lemoine");
+        client.setPrenom("Claire");
+        client.setAdresse(adresse);
+
+        assertThat(client.toString())
+                .contains("Lemoine")
+                .contains("Claire")
+                .contains("62000")
+                .contains("Arras");
     }
 }

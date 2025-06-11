@@ -6,6 +6,9 @@ import java.util.Comparator;
 import java.util.Date;
 import java.util.Objects;
 
+/**
+ * The type Commande.
+ */
 public class Commande implements RemisesPossibles {
     private final int id;
     private static int nextId = 0;
@@ -13,6 +16,11 @@ public class Commande implements RemisesPossibles {
     private final Client client;
     private final Date dateCommande;
 
+    /**
+     * Instantiates a new Commande.
+     *
+     * @param client the client
+     */
     public Commande(Client client) {
         this.id = nextId++;
         this.client = client;
@@ -34,12 +42,22 @@ public class Commande implements RemisesPossibles {
         return montantTotal() * pourcentageRemise;
     }
 
-    private double montantTotal() {
+    /**
+     * Montant total double.
+     *
+     * @return the double
+     */
+    public double montantTotal() {
         return lignesDeCommande.stream()
                 .mapToDouble(LigneDeCommande::getMontantTotal)
                 .sum();
     }
 
+    /**
+     * Montant double.
+     *
+     * @return the double
+     */
     public double montant() {
         return montantTotal() - montantDeLaRemise();
     }
@@ -64,10 +82,22 @@ public class Commande implements RemisesPossibles {
                 .sum();
     }
 
+    /**
+     * Add ligne commande.
+     *
+     * @param eau      the eau
+     * @param quantite the quantite
+     */
     public void addLigneCommande(Eau eau, int quantite) {
         lignesDeCommande.add(new LigneDeCommande(eau, quantite));
     }
 
+    /**
+     * Update ligne commande.
+     *
+     * @param index    the index
+     * @param quantite the quantite
+     */
     public void updateLigneCommande(int index, int quantite) {
         if (index >= 0 && index < lignesDeCommande.size()) {
             LigneDeCommande ancienneLigne = lignesDeCommande.get(index);
@@ -77,6 +107,7 @@ public class Commande implements RemisesPossibles {
 
     /**
      * Supprime une ligne de commande
+     *
      * @param index L'indice de la ligne à supprimer
      */
     public void removeLigneCommande(int index) {
@@ -87,6 +118,7 @@ public class Commande implements RemisesPossibles {
 
     /**
      * Calcule le nombre total de bouteilles dans la commande
+     *
      * @return Le nombre total de bouteilles
      */
     public int getTotalBouteilles() {
@@ -97,6 +129,7 @@ public class Commande implements RemisesPossibles {
 
     /**
      * Applique les bouteilles gratuites à la commande
+     *
      * @return Le nombre de bouteilles gratuites appliquées
      */
     public int appliquerBouteillesGratuites() {
@@ -115,19 +148,39 @@ public class Commande implements RemisesPossibles {
                 .orElseThrow(() -> new IllegalStateException("Aucune eau dans la commande"));
     }
 
-    // Getters
+    /**
+     * Gets client.
+     *
+     * @return the client
+     */
+// Getters
     public Client getClient() {
         return client;
     }
 
+    /**
+     * Gets id.
+     *
+     * @return the id
+     */
     public int getId() {
         return id;
     }
 
+    /**
+     * Gets date commande.
+     *
+     * @return the date commande
+     */
     public Date getDateCommande() {
         return dateCommande;
     }
 
+    /**
+     * Gets lignes de commande.
+     *
+     * @return the lignes de commande
+     */
     public ObservableList<LigneDeCommande> getLignesDeCommande() {
         return lignesDeCommande;
     }

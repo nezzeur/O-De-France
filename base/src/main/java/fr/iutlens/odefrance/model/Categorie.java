@@ -1,7 +1,17 @@
 package fr.iutlens.odefrance.model;
 
+/**
+ * The enum Categorie.
+ */
 public enum Categorie {
-    EAU_PLATE("eau plate"), EAU_GAZEUSE("eau gazeuse");
+    /**
+     * The Eau plate.
+     */
+    EAU_PLATE("eau plate"),
+    /**
+     * The Eau gazeuse.
+     */
+    EAU_GAZEUSE("eau gazeuse");
     private final String cat;
 
     Categorie(String cat) {

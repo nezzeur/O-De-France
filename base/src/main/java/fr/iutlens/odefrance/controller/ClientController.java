@@ -14,13 +14,14 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 import java.net.URL;
-import java.time.LocalDate;
 import java.util.Date;
 import java.util.ResourceBundle;
 
+/**
+ * The type Client controller.
+ */
 public class ClientController implements Initializable {
 
-    // Composants FXML
     @FXML private Button retourBtn;
     @FXML private TextField rechercheField;
     @FXML private Button rechercherBtn;
@@ -41,12 +42,11 @@ public class ClientController implements Initializable {
     @FXML private Button actualiserBtn;
     @FXML private Button exportBtn;
 
-    private ObservableList<Client> clients = FXCollections.observableArrayList();
     private ObservableList<Client> clientsFiltres = FXCollections.observableArrayList();
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
-        initialiserDonneesTest();
+        DataManager.initialiserDonneesTest();
         clientListView.setItems(clientsFiltres);
         clientListView.setCellFactory(listView -> new ClientListCell());
 
@@ -67,57 +67,14 @@ public class ClientController implements Initializable {
         }
     }
 
-    private void initialiserDonneesTest() {
-        Commune communeLens = new Commune("62300", "Lens", "Pas-de-Calais");
-        Commune communeArras = new Commune("62000", "Arras", "Pas-de-Calais");
-        Commune communeLille = new Commune("59000", "Lille", "Nord");
-
-        Adresse adresse1 = new Adresse(15, "Rue de la Paix", communeLens);
-        Adresse adresse2 = new Adresse(23, "Avenue Victor Hugo", communeArras);
-        Adresse adresse3 = new Adresse(8, "Boulevard Carnot", communeLille);
-
-        // Client Particulier
-        ClientParticulier particulier = new ClientParticulier();
-        particulier.setCode(1);
-        particulier.setNom("Dupont");
-        particulier.setPrenom("Pierre");
-        particulier.setEmail("pierre.dupont@email.com");
-        particulier.setTelephone("03.21.12.34.56");
-        particulier.setAdresse(adresse1);
-        particulier.setDateInscription(new Date());
-        clients.add(particulier);
-
-        // Client Entreprise
-        ClientEntreprise entreprise = new ClientEntreprise();
-        entreprise.setCode(2);
-        entreprise.setNom("SARL TechSolutions");
-        entreprise.setPrenom("M. Directeur");
-        entreprise.setEmail("contact@techsolutions.fr");
-        entreprise.setTelephone("03.21.65.43.21");
-        entreprise.setAdresse(adresse2);
-        entreprise.setDateInscription(new Date());
-        clients.add(entreprise);
-
-        // Client Établissement Public
-        ClientEtablissementPublic etablissement = new ClientEtablissementPublic();
-        etablissement.setCode(3);
-        etablissement.setNom("Hôpital de Lens");
-        etablissement.setType(TypeEtablissement.EPSCT);
-        etablissement.setEmail("contact@hopital-lens.fr");
-        etablissement.setTelephone("03.20.98.76.54");
-        etablissement.setAdresse(adresse3);
-        etablissement.setDateInscription(new Date());
-        clients.add(etablissement);
-    }
-
     private void filtrerClients(String texteRecherche) {
         clientsFiltres.clear();
 
         if (texteRecherche == null || texteRecherche.trim().isEmpty()) {
-            clientsFiltres.addAll(clients);
+            clientsFiltres.addAll(DataManager.getClients());
         } else {
             String recherche = texteRecherche.toLowerCase().trim();
-            clients.stream()
+            DataManager.getClients().stream()
                     .filter(client -> {
                         String nom = "";
                         String prenom = "";
@@ -187,11 +144,6 @@ public class ClientController implements Initializable {
             dateCreationLabel.setText(client.getDateInscription() != null ?
                     client.getDateInscription().toString() : "-");
 
-            // Commandes simulées
-            ObservableList<String> commandesSimulees = FXCollections.observableArrayList();
-            commandesSimulees.add("Commande #001 - 50 caisses eau plate - 15/11/2024");
-            commandesSimulees.add("Commande #005 - 25 caisses eau gazeuse - 28/11/2024");
-            commandesListView.setItems(commandesSimulees);
         }
     }
 
@@ -200,7 +152,6 @@ public class ClientController implements Initializable {
         supprimerBtn.setDisable(!clientSelectionne);
     }
 
-    // Handlers d'événements
     @FXML
     private void handleRetour() {
         Stage stage = (Stage) retourBtn.getScene().getWindow();
@@ -250,7 +201,7 @@ public class ClientController implements Initializable {
 
         confirmation.showAndWait().ifPresent(response -> {
             if (response == ButtonType.OK) {
-                clients.remove(clientSelectionne);
+                DataManager.getClients().remove(clientSelectionne);
                 filtrerClients(rechercheField.getText());
             }
         });
@@ -294,23 +245,31 @@ public class ClientController implements Initializable {
         }
     }
 
+    /**
+     * Ajouter client.
+     *
+     * @param nouveauClient the nouveau client
+     */
     public void ajouterClient(Client nouveauClient) {
-        // Générer un nouveau code si nécessaire
         if (nouveauClient.getCode() == 0) {
-            int maxCode = clients.stream().mapToInt(Client::getCode).max().orElse(0);
+            int maxCode = DataManager.getClients().stream().mapToInt(Client::getCode).max().orElse(0);
             nouveauClient.setCode(maxCode + 1);
         }
 
-        // Définir la date d'inscription si elle n'est pas définie
         if (nouveauClient.getDateInscription() == null) {
             nouveauClient.setDateInscription(new Date());
         }
 
-        clients.add(nouveauClient);
+        DataManager.getClients().add(nouveauClient);
         filtrerClients(rechercheField.getText());
         clientListView.getSelectionModel().select(nouveauClient);
     }
 
+    /**
+     * Modifier client.
+     *
+     * @param clientModifie the client modifie
+     */
     public void modifierClient(Client clientModifie) {
         clientListView.refresh();
         afficherDetailsClient(clientModifie);

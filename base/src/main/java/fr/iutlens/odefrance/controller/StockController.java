@@ -1,6 +1,7 @@
 package fr.iutlens.odefrance.controller;
 
 import fr.iutlens.odefrance.model.*;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
@@ -24,6 +25,8 @@ public class StockController implements Initializable {
     @FXML private ListView<StockEau> stockListView;
 
     // Labels pour l'affichage des détails
+    @FXML private Button retourBtn;
+
     @FXML private Label categorieLabel;
     @FXML private Label entrepotLabel;
     @FXML private Label villeLabel;
@@ -250,6 +253,7 @@ public class StockController implements Initializable {
 
     /**
      * Configure le contrôleur parent pour permettre la communication entre fenêtres
+     *
      * @param parentController le contrôleur de la fenêtre principale
      */
     public void setStockEauController(StockController parentController) {
@@ -259,6 +263,7 @@ public class StockController implements Initializable {
 
     /**
      * Initialise les champs du formulaire avec les valeurs du stock à modifier
+     *
      * @param stockAModifier le stock à modifier
      */
     public void initialiserPourModification(StockEau stockAModifier) {
@@ -303,6 +308,8 @@ public class StockController implements Initializable {
 
     /**
      * Méthode appelée par le formulaire pour ajouter un nouveau stock
+     *
+     * @param nouveauStock the nouveau stock
      */
     public void ajouterStock(StockEau nouveauStock) {
         try {
@@ -318,6 +325,8 @@ public class StockController implements Initializable {
 
     /**
      * Méthode appelée par le formulaire pour modifier un stock
+     *
+     * @param stockModifie the stock modifie
      */
     public void modifierStock(StockEau stockModifie) {
         try {
@@ -340,6 +349,12 @@ public class StockController implements Initializable {
         alert.setHeaderText(null);
         alert.setContentText(message);
         alert.showAndWait();
+    }
+
+    @FXML
+    private void handleRetour() {
+        Stage stage = (Stage) retourBtn.getScene().getWindow();
+        stage.close();
     }
 
     /**

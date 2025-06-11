@@ -78,13 +78,6 @@
                 <Label fx:id="dateCreationLabel" text="-" GridPane.columnIndex="1" GridPane.rowIndex="5" />
             </GridPane>
 
-            <Separator />
-
-            <VBox spacing="10.0">
-                <Label text="Commandes récentes :" styleClass="label-bold" />
-                <ListView fx:id="commandesListView" prefHeight="150.0" />
-            </VBox>
-
             <Region VBox.vgrow="ALWAYS" />
 
             <HBox spacing="10.0" alignment="CENTER">

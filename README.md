@@ -37,7 +37,8 @@ Chaque fonctionnalité du projet a été planifiée sous forme de **tickets**. C
 - **markdown**
 
 ## Pour lancer la campagne de tests
-    ./gradlew test
+    ./gradlew :base:test --info
+    xdg-open base/build/reports/tests/test/index.html
 
 
 ## 🚀 Lancer le projet
@@ -46,5 +47,3 @@ Chaque fonctionnalité du projet a été planifiée sous forme de **tickets**. C
    ```bash
    git clone https://gitlab.com/mon-projet.git
    
-
-test  

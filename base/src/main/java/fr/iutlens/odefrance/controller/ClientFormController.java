@@ -10,6 +10,9 @@ import java.net.URL;
 import java.util.Date;
 import java.util.ResourceBundle;
 
+/**
+ * The type Client form controller.
+ */
 public class ClientFormController implements Initializable {
 
     @FXML private Label titleLabel;
@@ -79,10 +82,20 @@ public class ClientFormController implements Initializable {
         }
     }
 
+    /**
+     * Sets parent controller.
+     *
+     * @param parentController the parent controller
+     */
     public void setParentController(ClientController parentController) {
         this.parentController = parentController;
     }
 
+    /**
+     * Initialiser pour modification.
+     *
+     * @param client the client
+     */
     public void initialiserPourModification(Client client) {
         this.clientEnModification = client;
         titleLabel.setText("Modifier le client");

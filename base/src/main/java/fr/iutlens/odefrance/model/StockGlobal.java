@@ -19,9 +19,9 @@ public class StockGlobal {
 
     /**
      * Ajoute un stock d'eau ou augmente la quantité si le stock existe déjà.
+     *
      * @param stock Le stock d'eau à ajouter
      */
-
     public void addStockEau(StockEau stock) {
         int index = stocks.indexOf(stock);
         if (index >= 0) {
@@ -35,6 +35,12 @@ public class StockGlobal {
         }
     }
 
+    /**
+     * Diminuer quantite.
+     *
+     * @param index    the index
+     * @param quantite the quantite
+     */
     public void diminuerQuantite(int index, int quantite) {
         if (index < 0 || index >= stocks.size()) {
             throw new IndexOutOfBoundsException("Index invalide: " + index);
@@ -46,6 +52,12 @@ public class StockGlobal {
         }
     }
 
+    /**
+     * Diminuer quantite.
+     *
+     * @param stock    the stock
+     * @param quantite the quantite
+     */
     public void diminuerQuantite(StockEau stock, int quantite) {
         int index = stocks.indexOf(stock);
         if (index == -1) {
@@ -76,9 +88,10 @@ public class StockGlobal {
 
     /**
      * Trouve l'indice d'un stock selon sa catégorie et son entrepôt.
+     *
      * @param categorie La catégorie d'eau
-     * @param entrepot L'entrepôt
-     * @return L'indice du stock ou -1 si non trouvé
+     * @param entrepot  L'entrepôt
+     * @return L 'indice du stock ou -1 si non trouvé
      */
     public  int getIndex(Categorie categorie, Entrepot entrepot) {
         for (int i = 0; i < stocks.size(); i++) {
@@ -98,9 +111,9 @@ public class StockGlobal {
      */
 
 
-
     /**
      * Retourne la liste observable des stocks.
+     *
      * @return La liste des stocks
      */
     public ObservableList<StockEau> getStocks() {
