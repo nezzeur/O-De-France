@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="fr.iutlens.odefrance.controller.ClientController">
+
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="20.0">
+            <padding>
+                <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+            </padding>
+            <Button fx:id="retourBtn" text="← Retour" onAction="#handleRetour" styleClass="nav-button" />
+            <Label text="Gestion des Clients" styleClass="title-label" />
+        </HBox>
+    </top>
+
+    <left>
+        <VBox spacing="10.0">
+            <padding>
+                <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+            </padding>
+
+            <Label text="Liste des Clients :" styleClass="section-label" />
+
+            <!-- Barre de recherche -->
+            <HBox spacing="5.0">
+                <TextField fx:id="rechercheField" promptText="Rechercher un client..."
+                           prefWidth="200.0" />
+                <Button fx:id="rechercherBtn" text="🔍" onAction="#handleRechercher" />
+            </HBox>
+
+            <ListView fx:id="clientListView" prefHeight="400.0" prefWidth="350.0" />
+
+            <HBox spacing="10.0" alignment="CENTER">
+                <Button fx:id="ajouterBtn" text="Ajouter" onAction="#handleAjouter" />
+                <Button fx:id="modifierBtn" text="Modifier" onAction="#handleModifier" disable="true" />
+                <Button fx:id="supprimerBtn" text="Supprimer" onAction="#handleSupprimer" disable="true" />
+            </HBox>
+        </VBox>
+    </left>
+
+    <center>
+        <VBox spacing="15.0">
+            <padding>
+                <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+            </padding>
+
+            <Label text="Détails du Client" styleClass="section-label" />
+            <Separator />
+
+            <GridPane hgap="15.0" vgap="15.0">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="120.0" />
+                    <ColumnConstraints minWidth="250.0" />
+                </columnConstraints>
+
+                <Label text="Nom :" GridPane.columnIndex="0" GridPane.rowIndex="0" styleClass="label-bold" />
+                <Label fx:id="nomLabel" text="-" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                <Label text="Prénom :" GridPane.columnIndex="0" GridPane.rowIndex="1" styleClass="label-bold" />
+                <Label fx:id="prenomLabel" text="-" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                <Label text="Email :" GridPane.columnIndex="0" GridPane.rowIndex="2" styleClass="label-bold" />
+                <Label fx:id="emailLabel" text="-" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+                <Label text="Téléphone :" GridPane.columnIndex="0" GridPane.rowIndex="3" styleClass="label-bold" />
+                <Label fx:id="telephoneLabel" text="-" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+
+                <Label text="Adresse :" GridPane.columnIndex="0" GridPane.rowIndex="4" styleClass="label-bold" />
+                <VBox GridPane.columnIndex="1" GridPane.rowIndex="4">
+                    <Label fx:id="adresseLabel" text="-" />
+                    <Label fx:id="villeLabel" text="-" />
+                </VBox>
+
+                <Label text="Date création :" GridPane.columnIndex="0" GridPane.rowIndex="5" styleClass="label-bold" />
+                <Label fx:id="dateCreationLabel" text="-" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+            </GridPane>
+
+            <Separator />
+
+            <VBox spacing="10.0">
+                <Label text="Commandes récentes :" styleClass="label-bold" />
+                <ListView fx:id="commandesListView" prefHeight="150.0" />
+            </VBox>
+
+            <Region VBox.vgrow="ALWAYS" />
+
+            <HBox spacing="10.0" alignment="CENTER">
+                <Button fx:id="actualiserBtn" text="Actualiser" onAction="#handleActualiser" />
+                <Button fx:id="exportBtn" text="Exporter" onAction="#handleExporter" />
+            </HBox>
+        </VBox>
+    </center>
+</BorderPane>

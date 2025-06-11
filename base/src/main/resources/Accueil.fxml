@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="fr.iutlens.odefrance.controller.AccueilController">
+
+    <top>
+        <VBox>
+            <Label text="ODE France - Gestion des Stocks d'Eau" styleClass="main-title">
+                <VBox.margin>
+                    <Insets bottom="10.0" left="20.0" right="20.0" top="20.0" />
+                </VBox.margin>
+            </Label>
+            <Separator />
+        </VBox>
+    </top>
+
+    <center>
+        <VBox spacing="30.0" alignment="CENTER">
+            <padding>
+                <Insets bottom="50.0" left="50.0" right="50.0" top="50.0" />
+            </padding>
+
+            <Label text="Menu Principal" styleClass="section-title" />
+
+            <GridPane hgap="30.0" vgap="20.0" alignment="CENTER">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="200.0" />
+                    <ColumnConstraints minWidth="200.0" />
+                </columnConstraints>
+
+                <!-- Première ligne -->
+                <VBox spacing="10.0" alignment="CENTER" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                    <Button fx:id="clientsBtn" text="Gestion des Clients" onAction="#handleClients"
+                            prefWidth="180.0" prefHeight="60.0" styleClass="menu-button" />
+                    <Label text="Ajouter, modifier, consulter les clients" styleClass="menu-description" />
+                </VBox>
+
+                <VBox spacing="10.0" alignment="CENTER" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                    <Button fx:id="stockBtn" text="Gestion des Stocks" onAction="#handleStock"
+                            prefWidth="180.0" prefHeight="60.0" styleClass="menu-button" />
+                    <Label text="Consulter et gérer les stocks d'eau" styleClass="menu-description" />
+                </VBox>
+
+                <!-- Deuxième ligne -->
+                <VBox spacing="10.0" alignment="CENTER" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                    <Button fx:id="commandesBtn" text="Gestion des Commandes" onAction="#handleCommandes"
+                            prefWidth="180.0" prefHeight="60.0" styleClass="menu-button" />
+                    <Label text="Créer et suivre les commandes" styleClass="menu-description" />
+                </VBox>
+
+                <VBox spacing="10.0" alignment="CENTER" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                    <Button fx:id="rapportsBtn" text="Rapports" onAction="#handleRapports"
+                            prefWidth="180.0" prefHeight="60.0" styleClass="menu-button" />
+                    <Label text="Statistiques et rapports" styleClass="menu-description" />
+                </VBox>
+            </GridPane>
+        </VBox>
+    </center>
+
+    <bottom>
+        <HBox alignment="CENTER_RIGHT" spacing="10.0">
+            <padding>
+                <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+            </padding>
+            <Label text="Version 1.0" styleClass="footer-text" />
+            <Separator orientation="VERTICAL" />
+            <Button fx:id="quitterBtn" text="Quitter" onAction="#handleQuitter" styleClass="exit-button" />
+        </HBox>
+    </bottom>
+</BorderPane>

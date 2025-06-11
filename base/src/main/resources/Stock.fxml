@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="fr.iutlens.odefrance.controller.StockController">
+
+    <top>
+        <Label text="Gestion des Stocks d'Eau" styleClass="title-label">
+            <BorderPane.margin>
+                <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+            </BorderPane.margin>
+        </Label>
+    </top>
+
+    <left>
+        <VBox spacing="10.0">
+            <padding>
+                <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+            </padding>
+
+            <Label text="Liste des Stocks :" styleClass="section-label" />
+
+            <ListView fx:id="stockListView" prefHeight="400.0" prefWidth="300.0" />
+
+            <HBox spacing="10.0" alignment="CENTER">
+                <Button fx:id="ajouterBtn" text="Ajouter" onAction="#handleAjouter" />
+                <Button fx:id="modifierBtn" text="Modifier" onAction="#handleModifier" disable="true" />
+                <Button fx:id="supprimerBtn" text="Supprimer" onAction="#handleSupprimer" disable="true" />
+            </HBox>
+        </VBox>
+    </left>
+
+    <center>
+        <VBox spacing="15.0">
+            <padding>
+                <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+            </padding>
+
+            <Label text="Détails du Stock" styleClass="section-label" />
+
+            <Separator />
+
+            <GridPane hgap="10.0" vgap="15.0">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="120.0" />
+                    <ColumnConstraints minWidth="200.0" />
+                </columnConstraints>
+
+                <Label text="Catégorie :" GridPane.columnIndex="0" GridPane.rowIndex="0" styleClass="label-bold" />
+                <Label fx:id="categorieLabel" text="-" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                <Label text="Entrepôt :" GridPane.columnIndex="0" GridPane.rowIndex="1" styleClass="label-bold" />
+                <Label fx:id="entrepotLabel" text="-" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                <Label text="Ville :" GridPane.columnIndex="0" GridPane.rowIndex="2" styleClass="label-bold" />
+                <Label fx:id="villeLabel" text="-" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+                <Label text="Quantité :" GridPane.columnIndex="0" GridPane.rowIndex="3" styleClass="label-bold" />
+                <HBox spacing="5.0" GridPane.columnIndex="1" GridPane.rowIndex="3">
+                    <Label fx:id="quantiteLabel" text="0" />
+                    <Label text="caisses" />
+                </HBox>
+            </GridPane>
+
+            <Separator />
+
+            <VBox spacing="10.0">
+                <Label text="Actions sur le stock :" styleClass="label-bold" />
+                <HBox spacing="10.0" alignment="CENTER_LEFT">
+                    <TextField fx:id="deltaQuantiteField" promptText="Quantité à ajouter/retirer"
+                               prefWidth="200.0" />
+                    <Button fx:id="appliquerDeltaBtn" text="Appliquer" onAction="#handleAppliquerDelta"
+                            disable="true" />
+                </HBox>
+                <Label fx:id="statusLabel" text="" styleClass="status-label" />
+            </VBox>
+
+            <Region VBox.vgrow="ALWAYS" />
+
+            <HBox spacing="10.0" alignment="CENTER">
+                <Button fx:id="actualiserBtn" text="Actualiser" onAction="#handleActualiser" />
+            </HBox>
+        </VBox>
+    </center>
+
+</BorderPane>

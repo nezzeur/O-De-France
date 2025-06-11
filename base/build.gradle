@@ -1,0 +1,47 @@
+plugins {
+    id 'application'
+    id 'java'
+}
+
+sourceCompatibility = '21'
+targetCompatibility = '21'
+
+repositories {
+    mavenCentral()
+}
+
+def javafxVersion = '21.0.1'
+def platform = 'linux'  // tu es sous Linux
+
+dependencies {
+    // JavaFX modules
+    implementation "org.openjfx:javafx-base:$javafxVersion:$platform"
+    implementation "org.openjfx:javafx-controls:$javafxVersion:$platform"
+    implementation "org.openjfx:javafx-fxml:$javafxVersion:$platform"
+    implementation "org.openjfx:javafx-graphics:$javafxVersion:$platform"
+
+    // Tests : JUnit 5 (Jupiter), AssertJ, Mockito avec extension JUnit 5
+    testImplementation 'org.junit.jupiter:junit-jupiter-params:5.9.2'
+
+    testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine:5.10.0'
+
+    testImplementation 'org.assertj:assertj-core:3.24.2'
+
+    testImplementation 'org.mockito:mockito-core:5.17.0'
+    testImplementation 'org.mockito:mockito-junit-jupiter:5.17.0'
+}
+
+application {
+    mainClass = 'fr.iutlens.odefrance.ODFApplication'
+}
+
+run {
+    jvmArgs = [
+            '--module-path', classpath.asPath,
+            '--add-modules', 'javafx.controls,javafx.fxml'
+    ]
+}
+
+test {
+    useJUnitPlatform()
+}

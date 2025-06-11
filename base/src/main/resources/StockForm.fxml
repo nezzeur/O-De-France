@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="fr.iutlens.odefrance.controller.StockFormController">
+    <top>
+        <Label fx:id="titleLabel" text="Ajouter un stock" styleClass="title-label">
+            <BorderPane.margin>
+                <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+            </BorderPane.margin>
+        </Label>
+    </top>
+
+    <center>
+        <VBox spacing="15.0">
+            <padding>
+                <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+            </padding>
+
+            <GridPane hgap="10.0" vgap="15.0">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="120.0" />
+                    <ColumnConstraints minWidth="250.0" />
+                </columnConstraints>
+
+                <Label text="Catégorie :" GridPane.columnIndex="0" GridPane.rowIndex="0" styleClass="label-bold" />
+                <ComboBox fx:id="categorieComboBox" GridPane.columnIndex="1" GridPane.rowIndex="0"
+                          prefWidth="250.0" promptText="Sélectionnez une catégorie" />
+
+                <Label text="Entrepôt :" GridPane.columnIndex="0" GridPane.rowIndex="1" styleClass="label-bold" />
+                <ComboBox fx:id="entrepotComboBox" GridPane.columnIndex="1" GridPane.rowIndex="1"
+                          prefWidth="250.0" promptText="Sélectionnez un entrepôt" />
+
+                <Label text="Quantité :" GridPane.columnIndex="0" GridPane.rowIndex="2" styleClass="label-bold" />
+                <HBox spacing="5.0" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                    <TextField fx:id="quantiteField" promptText="Quantité en caisses" prefWidth="150.0" />
+                    <Label text="caisses" />
+                </HBox>
+            </GridPane>
+
+            <Label fx:id="messageLabel" text="" styleClass="status-label" />
+
+        </VBox>
+    </center>
+
+    <bottom>
+        <HBox spacing="10.0" alignment="CENTER">
+            <padding>
+                <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+            </padding>
+            <Button fx:id="validerBtn" text="Valider" onAction="#handleValider" prefWidth="100.0" />
+            <Button fx:id="annulerBtn" text="Annuler" onAction="#handleAnnuler" prefWidth="100.0" />
+        </HBox>
+    </bottom>
+</BorderPane>

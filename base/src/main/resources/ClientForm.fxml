@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="fr.iutlens.odefrance.controller.ClientFormController">
+
+    <top>
+        <Label fx:id="titleLabel" text="Ajouter un client" styleClass="title-label">
+            <BorderPane.margin>
+                <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+            </BorderPane.margin>
+        </Label>
+    </top>
+
+    <center>
+        <ScrollPane fitToWidth="true">
+            <VBox spacing="20.0">
+                <padding>
+                    <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                </padding>
+
+                <!-- Type de client -->
+                <VBox spacing="15.0">
+                    <Label text="Type de client" styleClass="section-label" />
+                    <Separator />
+
+                    <GridPane hgap="15.0" vgap="15.0">
+                        <columnConstraints>
+                            <ColumnConstraints minWidth="120.0" />
+                            <ColumnConstraints minWidth="250.0" />
+                        </columnConstraints>
+
+                        <Label text="Type * :" GridPane.columnIndex="0" GridPane.rowIndex="0" styleClass="label-bold" />
+                        <ComboBox fx:id="typeClientCombo" GridPane.columnIndex="1" GridPane.rowIndex="0"
+                                  prefWidth="250.0" />
+
+                        <Label text="Code :" GridPane.columnIndex="0" GridPane.rowIndex="1" styleClass="label-bold" />
+                        <TextField fx:id="codeField" GridPane.columnIndex="1" GridPane.rowIndex="1"
+                                   promptText="Code client" prefWidth="250.0" />
+                    </GridPane>
+                </VBox>
+
+                <!-- Informations personnelles -->
+                <VBox spacing="15.0">
+                    <Label text="Informations personnelles" styleClass="section-label" />
+                    <Separator />
+
+                    <GridPane hgap="15.0" vgap="15.0">
+                        <columnConstraints>
+                            <ColumnConstraints minWidth="120.0" />
+                            <ColumnConstraints minWidth="250.0" />
+                        </columnConstraints>
+
+                        <Label text="Nom * :" GridPane.columnIndex="0" GridPane.rowIndex="0" styleClass="label-bold" />
+                        <TextField fx:id="nomField" GridPane.columnIndex="1" GridPane.rowIndex="0"
+                                   promptText="Nom du client" prefWidth="250.0" />
+
+                        <Label text="Prénom * :" GridPane.columnIndex="0" GridPane.rowIndex="1" styleClass="label-bold" />
+                        <TextField fx:id="prenomField" GridPane.columnIndex="1" GridPane.rowIndex="1"
+                                   promptText="Prénom du client" prefWidth="250.0" />
+
+                        <Label text="Email * :" GridPane.columnIndex="0" GridPane.rowIndex="2" styleClass="label-bold" />
+                        <TextField fx:id="emailField" GridPane.columnIndex="1" GridPane.rowIndex="2"
+                                   promptText="email@exemple.com" prefWidth="250.0" />
+
+                        <Label text="Téléphone :" GridPane.columnIndex="0" GridPane.rowIndex="3" styleClass="label-bold" />
+                        <TextField fx:id="telephoneField" GridPane.columnIndex="1" GridPane.rowIndex="3"
+                                   promptText="03.XX.XX.XX.XX" prefWidth="250.0" />
+                    </GridPane>
+                </VBox>
+
+                <!-- Adresse -->
+                <VBox spacing="15.0">
+                    <Label text="Adresse" styleClass="section-label" />
+                    <Separator />
+
+                    <GridPane hgap="15.0" vgap="15.0">
+                        <columnConstraints>
+                            <ColumnConstraints minWidth="120.0" />
+                            <ColumnConstraints minWidth="250.0" />
+                        </columnConstraints>
+
+                        <Label text="Numéro * :" GridPane.columnIndex="0" GridPane.rowIndex="0" styleClass="label-bold" />
+                        <TextField fx:id="numeroField" GridPane.columnIndex="1" GridPane.rowIndex="0"
+                                   promptText="Numéro de rue" prefWidth="100.0" />
+
+                        <Label text="Rue * :" GridPane.columnIndex="0" GridPane.rowIndex="1" styleClass="label-bold" />
+                        <TextField fx:id="rueField" GridPane.columnIndex="1" GridPane.rowIndex="1"
+                                   promptText="Nom de la rue" prefWidth="250.0" />
+
+                        <Label text="Code Postal * :" GridPane.columnIndex="0" GridPane.rowIndex="2" styleClass="label-bold" />
+                        <TextField fx:id="codePostalField" GridPane.columnIndex="1" GridPane.rowIndex="2"
+                                   promptText="Code postal" prefWidth="100.0" />
+
+                        <Label text="Ville * :" GridPane.columnIndex="0" GridPane.rowIndex="3" styleClass="label-bold" />
+                        <TextField fx:id="villeField" GridPane.columnIndex="1" GridPane.rowIndex="3"
+                                   promptText="Ville" prefWidth="250.0" />
+
+                        <Label text="Département * :" GridPane.columnIndex="0" GridPane.rowIndex="4" styleClass="label-bold" />
+                        <TextField fx:id="departementField" GridPane.columnIndex="1" GridPane.rowIndex="4"
+                                   promptText="Département" prefWidth="100.0" />
+                    </GridPane>
+                </VBox>
+
+                <!-- Section spécifique aux établissements publics -->
+                <VBox spacing="15.0" fx:id="etablissementPublicSection">
+                    <Label text="Établissement Public" styleClass="section-label" />
+                    <Separator />
+
+                    <GridPane hgap="15.0" vgap="15.0">
+                        <columnConstraints>
+                            <ColumnConstraints minWidth="120.0" />
+                            <ColumnConstraints minWidth="250.0" />
+                        </columnConstraints>
+
+                        <Label fx:id="typeEtablissementLabel" text="Type * :" GridPane.columnIndex="0" GridPane.rowIndex="0"
+                               styleClass="label-bold" />
+                        <ComboBox fx:id="typeEtablissementCombo" GridPane.columnIndex="1" GridPane.rowIndex="0"
+                                  prefWidth="250.0" />
+                    </GridPane>
+                </VBox>
+            </VBox>
+        </ScrollPane>
+    </center>
+
+    <bottom>
+        <HBox spacing="10.0" alignment="CENTER">
+            <padding>
+                <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+            </padding>
+            <Button fx:id="validerBtn" text="Valider" onAction="#handleValider" prefWidth="100.0" />
+            <Button fx:id="annulerBtn" text="Annuler" onAction="#handleAnnuler" prefWidth="100.0" />
+        </HBox>
+    </bottom>
+</BorderPane>
