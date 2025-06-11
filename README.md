@@ -22,15 +22,15 @@ L’application permet de gérer les employés, les clients, les contrats, les s
 Chaque fonctionnalité du projet a été planifiée sous forme de **tickets**, attribués à un membre de l’équipe.  
 Les tickets sont liés à des commits identifiés pour assurer le suivi des contributions.
 
-| Ticket | Description                                      | Membre responsable |
-|--------|--------------------------------------------------|--------------------|
-| #1     | Initialisation du projet JavaFX                  | Noa Peru           |
-| #2     | Gestion des tests                                | Léo & Flavio       |
-| #3     | Création des classes pour la gestion des stocks  | Théo Strobbe       |
-| #4     | Page d'accueil                                   | Flavio Cappello    |
-| #5     | Création des classes de commande                 | Léo Regniez        |
-| #6     | Création des classes client                      | Noa Peru           |
-| #7     | Gestion des erreurs et des logs                  | Noa Peru           |
+| Ticket | Description                                      | Membre responsable        |
+|--------|--------------------------------------------------|---------------------------|
+| #1     | Initialisation du projet JavaFX                  | Noa Peru                  |
+| #2     | Gestion des tests                                | Léo & Flavio & Noa & Théo |
+| #3     | Création des classes pour la gestion des stocks  | Théo Strobbe              |
+| #4     | Page d'accueil                                   | Flavio Cappello           |
+| #5     | Création des classes de commande                 | Léo Regniez               |
+| #6     | Création des classes client                      | Noa Peru                  |
+| #7     | Gestion des erreurs et des logs                  | Noa Peru & Théo Strobbe   |
 
 > Tous les commits respectent le format `feat(#num): description`, ce qui permet de retracer facilement les évolutions du projet.
 
