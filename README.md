@@ -4,7 +4,7 @@
 
 Ce projet a été réalisé dans le cadre de la **SAÉ 2.01 du BUT Informatique**.  
 Il s’agit d’une application de gestion pour une entreprise fictive nommée **O-de-France**.  
-L’application permet de gérer les employés, les clients, les contrats, les stocks et les services proposés.
+L’application permet de gérer les clients, les commandes et les stocks.
 
 ---
 
