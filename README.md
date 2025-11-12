@@ -34,10 +34,6 @@ Les tickets sont liés à des commits identifiés pour assurer le suivi des cont
 
 > Tous les commits respectent le format `feat(#num): description`, ce qui permet de retracer facilement les évolutions du projet.
 
-> ℹ️ Remarque : lors du push de la version finale, l’historique Git a été réinitialisé.  
-> Il ne reste que les commits de **Noa Peru** ; ceux des autres membres ont été supprimés.
-
-
 ---
 
 ## ⚙️ Technologies utilisées
